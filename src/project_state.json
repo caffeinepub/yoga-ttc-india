@@ -1,11 +1,16 @@
 {
   "schemaVersion": "1.0.0",
-  "projectStateVersion": 3,
+  "projectStateVersion": 15,
   "summary": "Build a directory website for yoga teacher training schools in India offering 100/200/300/500-hour certification programs, with required pages.",
-  "architectural_notes": [],
-  "known_issues": [],
-  "isFixRequest": false,
-  "imageRequirements": "## Required Images\n- Minimal lotus + map-pin style logo mark, warm earthy palette (yoga-ttc-logo.dim_512x512.png)\n- Wide hero banner illustration featuring calm yoga silhouettes and subtle India-inspired patterns, warm earthy tones (yoga-ttc-hero.dim_1600x600.png)",
+  "architectural_notes": [
+    "Add demo images to the Schools slider by referencing the generated static assets under frontend/public/assets/generated.",
+    "If a school image slider is used, render it on the School Detail/Profile page (not Home) and reference static assets from frontend/public/assets/generated (or other public assets) by filename."
+  ],
+  "known_issues": [
+    "UI shows error: \"Failed to load schools. Please try again later.\" (schools data fetch/listing failing).",
+    "Slider was implemented/placed on the Schools Directory (archive) page, but the requirement is to have the slider on the School Profile (detail) page instead."
+  ],
+  "isFixRequest": true,
   "existing_features": [
     {
       "id": "feature-create-a-public-directory-experience-for-yoga-teacher-training-schools-in-india-including-a-schools-listing-page-with-search-and-filters-for-certification-program-hours-100-200-300-500-and-basic-sorting-e-g-name-a-z",
@@ -54,6 +59,62 @@
         "REQ-8"
       ],
       "version": 1
+    },
+    {
+      "id": "feature-implement-or-update-if-already-present-a-schools-image-slider-section-on-the-home-page-that-uses-the-uploaded-vinyasa-yogashala-images-as-demo-slides",
+      "title": "Implement (or update, if already present) a \"Schools\" image slider section on the Home page that uses the uploaded Vinyasa Yogashala images as demo slides.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-remove-the-schoolsslider-section-from-the-home-page-so-the-home-page-no-longer-displays-the-image-slider",
+      "title": "Remove the SchoolsSlider section from the Home page so the Home page no longer displays the image slider.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-the-existing-schoolsslider-component-to-the-school-detail-school-profile-page-so-the-slider-appears-on-each-school-profile-page",
+      "title": "Add the existing SchoolsSlider component to the School Detail (school profile) page so the slider appears on each school profile page.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-the-root-cause-of-the-frontend-error-failed-to-load-schools-please-try-again-later-by-ensuring-the-backend-canister-call-used-by-the-directory-page-getallschools-completes-successfully-and-returns-a-valid-list-of-schools",
+      "title": "Fix the root cause of the frontend error \"Failed to load schools. Please try again later.\" by ensuring the backend canister call used by the directory page (getAllSchools) completes successfully and returns a valid list of schools.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-improve-frontend-error-handling-for-the-schools-directory-data-fetch-so-failures-provide-actionable-debugging-information-while-keeping-user-facing-text-in-english-e-g-log-the-underlying-error-details-to-the-browser-console-and-provide-a-retry-action",
+      "title": "Improve frontend error handling for the schools directory data fetch so failures provide actionable debugging information while keeping user-facing text in English (e.g., log the underlying error details to the browser console and provide a Retry action).",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-image-slider-to-the-top-hero-section-of-the-schools-directory-listing-page-route-schools-by-rendering-the-existing-schoolsslider-component-above-the-filters-list-layout-and-adjust-styling-so-it-reads-as-the-listing-page-hero-not-a-duplicate-full-page-section",
+      "title": "Add an image slider to the top (hero section) of the Schools Directory listing page (route \"/schools\") by rendering the existing `SchoolsSlider` component above the filters/list layout, and adjust styling so it reads as the listing page hero (not a duplicate full-page section).",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-remove-the-schoolsslider-image-slider-from-the-schools-directory-archive-page-at-route-schools-and-ensure-the-image-slider-is-shown-on-the-school-detail-school-profile-page-at-route-schools-schoolid",
+      "title": "Remove the SchoolsSlider (image slider) from the Schools Directory (archive) page at route \"/schools\" and ensure the image slider is shown on the School Detail (school profile) page at route \"/schools/$schoolId\".",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
     }
   ],
   "new_feature_requests": [
@@ -76,6 +137,28 @@
       "summary": "Provide an initial dataset (seed content) of example yoga teacher training schools in India so the directory is usable immediately after deployment.",
       "reqIds": [
         "REQ-4"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Add the 10 user-uploaded Vinyasa Yogashala .webp images to the frontend as static public assets and reference them by filename (do not serve them through the backend).",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Move/implement the Schools image slider on the School Profile (detail) page instead of the Home page, using the provided static demo images.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Update backend school-listing query logic to avoid any runtime traps and ensure deterministic ordering (e.g., sort by id or name) without relying on unsupported/invalid sorting calls.",
+      "reqIds": [
+        "REQ-14"
       ],
       "status": "pending"
     }

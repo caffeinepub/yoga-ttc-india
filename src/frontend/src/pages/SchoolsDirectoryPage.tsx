@@ -4,14 +4,13 @@ import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent } from '@/components/ui/card';
-import { Search, Filter, Loader2 } from 'lucide-react';
+import { Search, Filter, Loader2, AlertCircle, RefreshCw } from 'lucide-react';
 import { useSchools } from '@/hooks/useSchools';
 import SchoolCard from '@/components/schools/SchoolCard';
 import { ProgramHour } from '@/backend';
-import { programHourToLabel } from '@/lib/programHours';
 
 export default function SchoolsDirectoryPage() {
-  const { data: schools, isLoading, error } = useSchools();
+  const { data: schools, isLoading, error, refetch, isRefetching } = useSchools();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedHours, setSelectedHours] = useState<ProgramHour[]>([]);
 
@@ -53,6 +52,16 @@ export default function SchoolsDirectoryPage() {
     // Sort by name A-Z
     return filtered.sort((a, b) => a.name.localeCompare(b.name));
   }, [schools, searchQuery, selectedHours]);
+
+  const handleRetry = () => {
+    console.log('Retrying schools fetch...');
+    refetch();
+  };
+
+  // Log error details to console for debugging
+  if (error) {
+    console.error('Schools directory error:', error);
+  }
 
   return (
     <div className="container mx-auto px-4 py-8 md:py-12">
@@ -134,23 +143,33 @@ export default function SchoolsDirectoryPage() {
 
         {/* Schools Grid */}
         <div className="lg:col-span-3">
-          {isLoading && (
+          {(isLoading || isRefetching) && (
             <div className="flex items-center justify-center py-12">
               <Loader2 className="h-8 w-8 animate-spin text-primary" />
             </div>
           )}
 
-          {error && (
+          {error && !isLoading && !isRefetching && (
             <Card className="border-destructive">
-              <CardContent className="pt-6">
-                <p className="text-destructive">
-                  Failed to load schools. Please try again later.
-                </p>
+              <CardContent className="pt-6 pb-6">
+                <div className="flex flex-col items-center text-center space-y-4">
+                  <AlertCircle className="h-12 w-12 text-destructive" />
+                  <div>
+                    <h3 className="font-semibold text-lg mb-2">Failed to load schools</h3>
+                    <p className="text-muted-foreground mb-4">
+                      We couldn't load the schools directory. Please try again.
+                    </p>
+                  </div>
+                  <Button onClick={handleRetry} variant="default" className="gap-2">
+                    <RefreshCw className="h-4 w-4" />
+                    Retry
+                  </Button>
+                </div>
               </CardContent>
             </Card>
           )}
 
-          {!isLoading && !error && filteredSchools.length === 0 && (
+          {!isLoading && !isRefetching && !error && filteredSchools.length === 0 && (
             <Card>
               <CardContent className="pt-6 text-center py-12">
                 <p className="text-muted-foreground">
@@ -160,7 +179,7 @@ export default function SchoolsDirectoryPage() {
             </Card>
           )}
 
-          {!isLoading && !error && filteredSchools.length > 0 && (
+          {!isLoading && !isRefetching && !error && filteredSchools.length > 0 && (
             <>
               <div className="mb-4 text-sm text-muted-foreground">
                 Showing {filteredSchools.length} {filteredSchools.length === 1 ? 'school' : 'schools'}

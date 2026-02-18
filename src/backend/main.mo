@@ -15,12 +15,6 @@ actor {
     programHours : [ProgramHour];
   };
 
-  module School {
-    public func compare(school1 : School, school2 : School) : Order.Order {
-      Nat.compare(school1.id, school2.id);
-    };
-  };
-
   let schools = Map.empty<Nat, School>();
   var nextId = 0;
 
@@ -58,7 +52,11 @@ actor {
   nextId := initialSchools.size();
 
   public query ({ caller }) func getAllSchools() : async [School] {
-    schools.values().toArray().sort();
+    schools.values().toArray().sort(
+      func(school1, school2) {
+        Nat.compare(school1.id, school2.id);
+      }
+    );
   };
 
   public query ({ caller }) func getSchoolById(id : Nat) : async ?School {
@@ -70,7 +68,11 @@ actor {
       func(school) {
         school.programHours.find(func(ph) { ph == programHour }) != null;
       }
-    ).sort();
+    ).sort(
+      func(school1, school2) {
+        Nat.compare(school1.id, school2.id);
+      }
+    );
   };
 
   public query ({ caller }) func searchSchoolsByName(searchText : Text) : async [School] {
@@ -79,7 +81,11 @@ actor {
       func(school) {
         school.name.toLower().contains(#text lowerSearch);
       }
-    ).sort();
+    ).sort(
+      func(school1, school2) {
+        Nat.compare(school1.id, school2.id);
+      }
+    );
   };
 
   public shared ({ caller }) func addSchool(

@@ -8,9 +8,19 @@ export function useSchools() {
   return useQuery<School[]>({
     queryKey: ['schools'],
     queryFn: async () => {
-      if (!actor) return [];
-      return actor.getAllSchools();
+      if (!actor) {
+        throw new Error('Actor not initialized');
+      }
+      try {
+        const schools = await actor.getAllSchools();
+        return schools;
+      } catch (error) {
+        console.error('Failed to fetch schools:', error);
+        throw error;
+      }
     },
     enabled: !!actor && !isFetching,
+    retry: 2,
+    retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 30000),
   });
 }
