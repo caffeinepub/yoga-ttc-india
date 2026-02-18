@@ -1,0 +1,128 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-public-directory-experience-for-yoga-teacher-training-schools-in-india-including-a-schools-listing-page-with-search-and-filters-for-certification-program-hours-100-200-300-500-and-basic-sorting-e-g-name-a-z",
+      "featureTitle": "Create a public directory experience for yoga teacher training schools in India, including a schools listing page with search and filters for certification program hours (100, 200, 300, 500) and basic sorting (e.g., name A–Z).",
+      "files": [
+        "frontend/src/components/schools/SchoolCard.tsx",
+        "frontend/src/hooks/useSchools.ts",
+        "frontend/src/lib/programHours.ts",
+        "frontend/src/pages/SchoolsDirectoryPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-school-detail-page-that-displays-a-school-s-full-profile-including-school-name-location-india-city-state-description-programs-offered-100-200-300-500-hours-website-contact-fields-if-present-and-any-additional-metadata-supported-by-the-backend-model",
+      "featureTitle": "Create a school detail page that displays a school’s full profile, including: school name, location (India: city/state), description, programs offered (100/200/300/500 hours), website/contact fields (if present), and any additional metadata supported by the backend model.",
+      "files": [
+        "frontend/src/hooks/useSchool.ts",
+        "frontend/src/pages/SchoolDetailPage.tsx",
+        "frontend/src/pages/SchoolsDirectoryPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-the-required-informational-pages-for-a-directory-website-home-schools-directory-about-and-contact-and-add-clear-navigation-between-them",
+      "featureTitle": "Create the required informational pages for a directory website: Home, Schools Directory, About, and Contact, and add clear navigation between them.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/AppLayout.tsx",
+        "frontend/src/components/layout/SiteHeader.tsx",
+        "frontend/src/main.tsx",
+        "frontend/src/pages/AboutPage.tsx",
+        "frontend/src/pages/ContactPage.tsx",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-simple-contact-page-with-a-basic-contact-form-ui-name-email-message-and-a-non-email-fallback-behavior-e-g-show-a-success-message-and-instruct-the-user-to-contact-via-a-listed-email-address",
+      "featureTitle": "Add a simple Contact page with a basic contact form UI (name, email, message) and a non-email fallback behavior (e.g., show a success message and instruct the user to contact via a listed email address).",
+      "files": [
+        "frontend/src/components/contact/ContactForm.tsx",
+        "frontend/src/pages/ContactPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-define-and-apply-a-coherent-visual-theme-across-the-app-colors-typography-spacing-components-appropriate-for-a-yoga-training-directory-avoid-blue-purple-as-primary-colors",
+      "featureTitle": "Define and apply a coherent visual theme across the app (colors, typography, spacing, components) appropriate for a yoga/training directory; avoid blue/purple as primary colors.",
+      "files": [
+        "frontend/src/components/layout/AppLayout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-use-generated-static-images-as-part-of-the-home-and-or-layout-e-g-hero-banner-and-logo-by-placing-them-under-frontend-public-assets-generated-and-referencing-them-directly-from-the-frontend",
+      "featureTitle": "Use generated static images as part of the Home and/or layout (e.g., hero/banner and logo) by placing them under frontend/public/assets/generated and referencing them directly from the frontend.",
+      "files": [
+        "frontend/src/components/layout/SiteHeader.tsx",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

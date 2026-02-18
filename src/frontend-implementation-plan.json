@@ -1,0 +1,187 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Yoga TTC India — Frontend Directory UI",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Build schools directory listing UI with search, program-hour filters (100/200/300/500), and basic sorting (name A–Z).",
+      "acceptanceCriteria": [
+        "Users can view a schools directory list.",
+        "Users can filter listings by one or more program hour options: 100, 200, 300, 500.",
+        "Users can search schools by name (client-side UX is acceptable as long as results update).",
+        "The listing UI clearly shows which hour programs each school offers."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/SchoolsDirectoryPage.tsx",
+          "operation": "create",
+          "description": "Create the directory page UI that loads schools from the backend interface, supports a name search input, program-hour multi-select filters (100/200/300/500), and a name A–Z sort toggle. Use shadcn-ui components (e.g., Input, Button, Card, Badge/Chip, Select/Dropdown/Checkbox) to keep the UI consistent; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/schools/SchoolCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable school card component for the listing that shows school name, city/state (India), and clearly labeled program hour badges. Use shadcn-ui components (e.g., Card, Badge); verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useSchools.ts",
+          "operation": "create",
+          "description": "Add a React Query hook that fetches schools and supports the listing UX (initial list + optional refinement via backend search/filter methods, with client-side composition as needed for multi-hour filters and sorting)."
+        },
+        {
+          "path": "frontend/src/lib/programHours.ts",
+          "operation": "create",
+          "description": "Add shared helpers to map backend ProgramHour enum values (p100/p200/p300/p500) to user-facing English labels (100/200/300/500 hours) and to support consistent display + sorting/filter logic."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Create a school detail page showing a full school profile and handling optional fields gracefully.",
+      "acceptanceCriteria": [
+        "Clicking a school from the directory navigates to a dedicated detail page.",
+        "The detail page shows programs offered with hour labels (100/200/300/500).",
+        "If a school does not have an optional field populated (e.g., website), the UI handles it gracefully without broken layout."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/SchoolDetailPage.tsx",
+          "operation": "create",
+          "description": "Create a detail page that reads the school id from the route, fetches the school via the backend interface, and renders name, city/state (India), description/metadata (when available), and program hour labels. Render optional fields only when present to avoid empty/broken sections. Use shadcn-ui components (e.g., Card, Separator, Badge); verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useSchool.ts",
+          "operation": "create",
+          "description": "Add a React Query hook for fetching an individual school by id (bigint) with loading and not-found handling for the detail page."
+        },
+        {
+          "path": "frontend/src/pages/SchoolsDirectoryPage.tsx",
+          "operation": "modify",
+          "description": "Wire each school card/list row to navigate to the school detail route when clicked (or via a dedicated 'View details' link/button), ensuring accessible focus/keyboard behavior. Use shadcn-ui Button/Link styling if applicable; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Create Home, Schools Directory, About, and Contact pages with clear client-side navigation across the app.",
+      "acceptanceCriteria": [
+        "A top-level navigation is present on all pages.",
+        "Pages exist and render: Home, Schools Directory, About, Contact.",
+        "Navigation between pages works without full page reloads."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the app shell and client-side routing for Home, Schools Directory, About, Contact, and School Detail pages; ensure navigation does not trigger full page reloads."
+        },
+        {
+          "path": "frontend/src/components/layout/AppLayout.tsx",
+          "operation": "create",
+          "description": "Create a layout component that renders a top-level header/navigation on all pages and an outlet/content area for routed pages. Use shadcn-ui components (e.g., NavigationMenu, Button) for consistent navigation styling; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/SiteHeader.tsx",
+          "operation": "create",
+          "description": "Create the site header with links to Home, Schools Directory, About, and Contact; include space for the generated logo (REQ-8). Use shadcn-ui components where appropriate; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "create",
+          "description": "Create the Home page content (hero + brief introduction and CTA linking to the Schools Directory). Use shadcn-ui components (e.g., Button, Card) for CTA/sections; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/AboutPage.tsx",
+          "operation": "create",
+          "description": "Create an About page describing the directory purpose in English with consistent layout/typography. Use shadcn-ui typography patterns/components if present; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ContactPage.tsx",
+          "operation": "create",
+          "description": "Create a Contact page route and base layout; the form behavior is implemented under REQ-6. Use shadcn-ui components for form layout; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/main.tsx",
+          "operation": "modify",
+          "description": "Ensure the App component import resolves to the created routing shell and that global styles are loaded (index.css)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Add a simple Contact form UI with a non-email fallback confirmation message.",
+      "acceptanceCriteria": [
+        "Contact page includes inputs for name, email, and message.",
+        "Submitting the form shows a confirmation state/message.",
+        "No third-party email service integration is required."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/contact/ContactForm.tsx",
+          "operation": "create",
+          "description": "Create a basic contact form UI (name, email, message) with client-side validation and a submit handler that shows a success/confirmation state and provides a fallback instruction (e.g., a listed email address) without sending email. Use shadcn-ui components (e.g., Input, Textarea, Button, Alert) for consistent form styling; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ContactPage.tsx",
+          "operation": "modify",
+          "description": "Render the ContactForm component and include clear English copy for the non-email fallback behavior."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Define and apply a coherent warm, earthy visual theme across the app (avoid blue/purple primary).",
+      "acceptanceCriteria": [
+        "The UI has consistent styling across all pages (buttons, cards, headings, spacing).",
+        "Primary styling does not rely on blue/purple as the dominant brand colors."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create global styles and Tailwind CSS variables for a cohesive warm/earthy theme (e.g., sandstone/clay/forest accents), ensuring primary/brand tokens are not blue/purple. Apply consistent base typography, spacing, and background defaults."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust Tailwind theme extensions (if needed) to support the warm/earthy palette and consistent typography/spacing while keeping compatibility with existing CSS variable-based color tokens."
+        },
+        {
+          "path": "frontend/src/components/layout/AppLayout.tsx",
+          "operation": "modify",
+          "description": "Apply consistent layout spacing and section containers across pages so the theme is visibly coherent. Use shadcn-ui layout-friendly primitives/components if present; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Wire generated static logo and hero banner images into the Home and/or header layout.",
+      "acceptanceCriteria": [
+        "Generated images exist in frontend/public/assets/generated.",
+        "Home and/or header renders the generated images correctly in production build without going through the backend."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/yoga-ttc-logo.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated logo image asset at frontend/public/assets/generated/yoga-ttc-logo.dim_512x512.png so it can be referenced directly by the frontend as a static file."
+        },
+        {
+          "path": "frontend/public/assets/generated/yoga-ttc-hero.dim_1600x600.png",
+          "operation": "create",
+          "description": "Add the generated hero banner image asset at frontend/public/assets/generated/yoga-ttc-hero.dim_1600x600.png so it can be referenced directly by the frontend as a static file."
+        },
+        {
+          "path": "frontend/src/components/layout/SiteHeader.tsx",
+          "operation": "modify",
+          "description": "Render the generated logo image from frontend/public/assets/generated/yoga-ttc-logo.dim_512x512.png in the header (with accessible alt text) and ensure it works in production builds."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Render the hero banner image from frontend/public/assets/generated/yoga-ttc-hero.dim_1600x600.png in the Home hero section and ensure it works in production builds."
+        }
+      ]
+    }
+  ]
+}

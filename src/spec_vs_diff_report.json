@@ -1,0 +1,86 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-18T04:10:36.490Z",
+  "summary": "Diff adds a TanStack Router-based frontend with Home/Schools/About/Contact pages, a schools listing UI with client-side search + multi-select hour filters + A–Z sorting, a school detail page, and a Motoko backend actor with in-memory school records seeded with 3 example schools and query methods. Key gaps are backend upgrade persistence and richer school profile fields (description/contact/website) plus combined filtering support in backend.",
+  "missing_requirements": [
+    {
+      "id": "REQ-2",
+      "requirement": "School detail page must display full profile including description and website/contact fields (if present), and handle missing optional fields gracefully.",
+      "reason": "Backend School model only includes id/name/city/stateOrProvince/country/programHours; no description or website/contact fields exist to display. The detail page shown renders location and program hours, but evidence of description and website/contact rendering is not present in the diff summary.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/pages/SchoolDetailPage.tsx"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Backend persists school records across canister upgrades/restarts.",
+      "reason": "backend/main.mo uses an in-memory Map and does not show any stable variables or preupgrade/postupgrade hooks to persist and restore data across upgrades/restarts.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Backend supports filtering schools by program hour(s) and name search.",
+      "reason": "Backend exposes separate query methods filterSchoolsByProgramHour(programHour) and searchSchoolsByName(searchText), but no single endpoint (or parameters) that combine filtering by multiple program hours and name search together, nor a method accepting a list of hours.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Backend mutation endpoint to add schools (addSchool).",
+      "reason": "BuildRequest only asked for query endpoints to list/get/filter; no create/add mutation was requested.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Internet Identity authentication provider/hooks wired into the app (InternetIdentityProvider/useInternetIdentity/useActor).",
+      "reason": "BuildRequest states Internet Identity is supported but not required for this directory; the diff adds a full II auth context and actor creation keyed by identity, which is additional beyond the stated requirements.",
+      "evidence": [
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/main.tsx"
+      ]
+    },
+    {
+      "description": "Footer includes social media icon links and a 'Built with caffeine.ai' attribution link.",
+      "reason": "Not requested by the BuildRequest requirements for informational pages/navigation/theme.",
+      "evidence": [
+        "frontend/src/components/layout/SiteFooter.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.74,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/contact/ContactForm.tsx",
+    "frontend/src/components/layout/AppLayout.tsx",
+    "frontend/src/components/layout/SiteFooter.tsx",
+    "frontend/src/components/layout/SiteHeader.tsx",
+    "frontend/src/components/schools/SchoolCard.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useSchool.ts",
+    "frontend/src/hooks/useSchools.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/programHours.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/AboutPage.tsx",
+    "frontend/src/pages/ContactPage.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/SchoolDetailPage.tsx",
+    "frontend/src/pages/SchoolsDirectoryPage.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

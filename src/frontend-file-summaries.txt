@@ -1,0 +1,18 @@
+{
+  "frontend/src/index.css": "Global styles with warm, earthy OKLCH color palette (terracotta, sandstone, forest green) and custom font imports (Playfair Display for headings, Inter for body).",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with warm color tokens, custom font families, and soft shadow utilities matching the yoga/wellness theme.",
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup for Home, Schools Directory, School Detail, About, and Contact pages.",
+  "frontend/src/components/layout/AppLayout.tsx": "Root layout component that wraps all pages with header, main content area (Outlet), and footer.",
+  "frontend/src/components/layout/SiteHeader.tsx": "Responsive site header with logo, navigation links, and mobile menu toggle.",
+  "frontend/src/components/layout/SiteFooter.tsx": "Site footer with about section, quick links, social media icons, and Caffeine.ai attribution with UTM tracking.",
+  "frontend/src/pages/HomePage.tsx": "Home page with hero section featuring generated banner image, feature cards, and CTA to browse schools.",
+  "frontend/src/pages/SchoolsDirectoryPage.tsx": "Schools directory listing page with search input, program hour filters (100/200/300/500), and responsive grid of school cards.",
+  "frontend/src/pages/SchoolDetailPage.tsx": "Individual school detail page displaying full school information including location, program hours, and contact CTA.",
+  "frontend/src/pages/AboutPage.tsx": "About page explaining the directory's mission, program hour types, and value propositions with feature cards.",
+  "frontend/src/pages/ContactPage.tsx": "Contact page with form component and contact information sidebar.",
+  "frontend/src/components/contact/ContactForm.tsx": "Contact form with client-side validation, submission state, and success message with fallback email address.",
+  "frontend/src/components/schools/SchoolCard.tsx": "Reusable school card component displaying school name, location, program hour badges, and view details link using TanStack Router's params prop for dynamic routing.",
+  "frontend/src/hooks/useSchools.ts": "React Query hook for fetching all schools from the backend.",
+  "frontend/src/hooks/useSchool.ts": "React Query hook for fetching a single school by ID from the backend.",
+  "frontend/src/lib/programHours.ts": "Utility functions to convert ProgramHour enum values to user-friendly labels and numeric values."
+}

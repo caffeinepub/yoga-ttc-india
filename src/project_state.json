@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Build a directory website for yoga teacher training schools in India offering 100/200/300/500-hour certification programs, with required pages.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Minimal lotus + map-pin style logo mark, warm earthy palette (yoga-ttc-logo.dim_512x512.png)\n- Wide hero banner illustration featuring calm yoga silhouettes and subtle India-inspired patterns, warm earthy tones (yoga-ttc-hero.dim_1600x600.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-public-directory-experience-for-yoga-teacher-training-schools-in-india-including-a-schools-listing-page-with-search-and-filters-for-certification-program-hours-100-200-300-500-and-basic-sorting-e-g-name-a-z",
+      "title": "Create a public directory experience for yoga teacher training schools in India, including a schools listing page with search and filters for certification program hours (100, 200, 300, 500) and basic sorting (e.g., name A–Z).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-school-detail-page-that-displays-a-school-s-full-profile-including-school-name-location-india-city-state-description-programs-offered-100-200-300-500-hours-website-contact-fields-if-present-and-any-additional-metadata-supported-by-the-backend-model",
+      "title": "Create a school detail page that displays a school’s full profile, including: school name, location (India: city/state), description, programs offered (100/200/300/500 hours), website/contact fields (if present), and any additional metadata supported by the backend model.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-the-required-informational-pages-for-a-directory-website-home-schools-directory-about-and-contact-and-add-clear-navigation-between-them",
+      "title": "Create the required informational pages for a directory website: Home, Schools Directory, About, and Contact, and add clear navigation between them.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-simple-contact-page-with-a-basic-contact-form-ui-name-email-message-and-a-non-email-fallback-behavior-e-g-show-a-success-message-and-instruct-the-user-to-contact-via-a-listed-email-address",
+      "title": "Add a simple Contact page with a basic contact form UI (name, email, message) and a non-email fallback behavior (e.g., show a success message and instruct the user to contact via a listed email address).",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-define-and-apply-a-coherent-visual-theme-across-the-app-colors-typography-spacing-components-appropriate-for-a-yoga-training-directory-avoid-blue-purple-as-primary-colors",
+      "title": "Define and apply a coherent visual theme across the app (colors, typography, spacing, components) appropriate for a yoga/training directory; avoid blue/purple as primary colors.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-use-generated-static-images-as-part-of-the-home-and-or-layout-e-g-hero-banner-and-logo-by-placing-them-under-frontend-public-assets-generated-and-referencing-them-directly-from-the-frontend",
+      "title": "Use generated static images as part of the Home and/or layout (e.g., hero/banner and logo) by placing them under frontend/public/assets/generated and referencing them directly from the frontend.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a yoga teacher training school directory for India, with listings for schools offering 100/200/300/500-hour certification programs and required site pages.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Implement core backend data models and query methods for the directory: store school records with India location fields and a set of offered program hour certifications (100/200/300/500), and expose query endpoints to (a) list schools, (b) get school by id, and (c) filter schools by program hour(s) and name search.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Provide an initial dataset (seed content) of example yoga teacher training schools in India so the directory is usable immediately after deployment.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Yoga TTC India",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

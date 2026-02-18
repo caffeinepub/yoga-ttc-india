@@ -1,0 +1,171 @@
+{
+  "kind": "build_request",
+  "title": "Yoga Teacher Training Schools Directory (India)",
+  "projectName": "Yoga TTC India",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a public directory experience for yoga teacher training schools in India, including a schools listing page with search and filters for certification program hours (100, 200, 300, 500) and basic sorting (e.g., name A–Z).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "create a yoga teacher trainings school directory India with required pages . school are providing teacher training certification in 100, 200, 300, 500 hours program"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can view a schools directory list.",
+        "Users can filter listings by one or more program hour options: 100, 200, 300, 500.",
+        "Users can search schools by name (client-side UX is acceptable as long as results update).",
+        "The listing UI clearly shows which hour programs each school offers."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Create a school detail page that displays a school’s full profile, including: school name, location (India: city/state), description, programs offered (100/200/300/500 hours), website/contact fields (if present), and any additional metadata supported by the backend model.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "create a yoga teacher trainings school directory India with required pages . school are providing teacher training certification in 100, 200, 300, 500 hours program"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clicking a school from the directory navigates to a dedicated detail page.",
+        "The detail page shows programs offered with hour labels (100/200/300/500).",
+        "If a school does not have an optional field populated (e.g., website), the UI handles it gracefully without broken layout."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement core backend data models and query methods for the directory: store school records with India location fields and a set of offered program hour certifications (100/200/300/500), and expose query endpoints to (a) list schools, (b) get school by id, and (c) filter schools by program hour(s) and name search.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "school are providing teacher training certification in 100, 200, 300, 500 hours program"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend persists school records across canister upgrades/restarts.",
+        "Backend exposes methods that allow the frontend to retrieve a list of schools and fetch a school by id.",
+        "Backend supports filtering by program hour(s) and basic name search (case-insensitive is acceptable)."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Provide an initial dataset (seed content) of example yoga teacher training schools in India so the directory is usable immediately after deployment.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "create a yoga teacher trainings school directory India"
+        ]
+      },
+      "acceptanceCriteria": [
+        "After deployment, the directory shows at least several example schools without requiring manual entry.",
+        "Seeded schools include a mix of program hour offerings across 100/200/300/500."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Create the required informational pages for a directory website: Home, Schools Directory, About, and Contact, and add clear navigation between them.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "create a yoga teacher trainings school directory India with required pages"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A top-level navigation is present on all pages.",
+        "Pages exist and render: Home, Schools Directory, About, Contact.",
+        "Navigation between pages works without full page reloads."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Add a simple Contact page with a basic contact form UI (name, email, message) and a non-email fallback behavior (e.g., show a success message and instruct the user to contact via a listed email address).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "required pages"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Contact page includes inputs for name, email, and message.",
+        "Submitting the form shows a confirmation state/message.",
+        "No third-party email service integration is required."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Define and apply a coherent visual theme across the app (colors, typography, spacing, components) appropriate for a yoga/training directory; avoid blue/purple as primary colors.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The UI has consistent styling across all pages (buttons, cards, headings, spacing).",
+        "Primary styling does not rely on blue/purple as the dominant brand colors."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Use generated static images as part of the Home and/or layout (e.g., hero/banner and logo) by placing them under frontend/public/assets/generated and referencing them directly from the frontend.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images exist in frontend/public/assets/generated.",
+        "Home and/or header renders the generated images correctly in production build without going through the backend."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor (no multi-canister backend design).",
+    "Do not edit any files under frontend/src/components/ui or other immutable paths listed in SYSTEM_CONTEXT; compose those components instead.",
+    "Use English for all user-facing UI text."
+  ],
+  "nonGoals": [
+    "Third-party authentication providers (only Internet Identity is supported, but not required for this directory).",
+    "External database or external hosting provider integration.",
+    "Real-time chat, push notifications, or email sending integrations."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Minimal lotus + map-pin style logo mark, warm earthy palette (yoga-ttc-logo.dim_512x512.png)",
+      "Wide hero banner illustration featuring calm yoga silhouettes and subtle India-inspired patterns, warm earthy tones (yoga-ttc-hero.dim_1600x600.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

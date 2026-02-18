@@ -1,2 +1,3 @@
-# yoga-ttc-india
-Exported from Caffeine project: Yoga TTC India
+## Yoga TTC India
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`
